@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff4fb5">
+<title>Rifa Solidaria | Hospital Mercante</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800;900&display=swap');
+:root{--pink:#ff4fb5;--ink:#242424;--mint:#36d5a4;--yellow:#fff18b;--gray:#a9a9a9;--paper:#fffdfb;--line:#292929}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pink);color:var(--ink);font-family:Montserrat,Arial,sans-serif}
+.page{width:min(920px,calc(100% - 28px));margin:auto;padding:12px 0 120px}
+.masthead{text-align:center;margin:0 auto 10px;min-height:110px;overflow:hidden}
+.masthead h1{font:900 clamp(3rem,11vw,6.7rem)/.78 "Barlow Condensed",Impact,sans-serif;letter-spacing:-.035em;margin:0;color:var(--ink);text-transform:uppercase}
+.ribbon{display:inline-block;margin-top:0;padding:8px 17px;border:3px solid var(--ink);border-radius:18px;background:#ff8bd0;font-weight:900;font-size:clamp(.7rem,2.5vw,.95rem)}
+.hero{display:grid;grid-template-columns:1.5fr .8fr;gap:18px;align-items:center;background:var(--ink);color:white;border:4px solid white;border-radius:20px;padding:23px;margin:12px 0;box-shadow:0 5px 0 #a52d77}
+.eyebrow{color:#ff78c8;font-size:.75rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.hero h2{font:900 clamp(2.25rem,7vw,4rem)/.88 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:8px 0 12px}
+.hero h2 span{color:var(--pink)}
+.hero p{font-size:.9rem;line-height:1.5;font-weight:700;margin:0;color:#f3f3f3}
+.prize{background:var(--pink);color:var(--ink);border:3px solid white;border-radius:16px;padding:16px 10px;text-align:center;transform:rotate(1deg)}
+.prize .emoji{font-size:3.7rem;line-height:1.1}
+.prize strong{display:block;font:900 clamp(1.7rem,4vw,2.3rem)/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:8px 0}
+.prize small{font-weight:900;letter-spacing:.08em}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.info{background:var(--paper);border:3px solid var(--ink);border-radius:15px;box-shadow:0 4px 0 #a52d77;padding:12px 9px;text-align:center;min-height:91px;display:flex;flex-direction:column;justify-content:center}
+.info .emoji{font-size:1.2rem}.info strong{font-size:.72rem;line-height:1.35}.info span{font-size:.83rem;font-weight:900}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.price{background:white;border:3px solid var(--ink);border-radius:15px;box-shadow:0 4px 0 #a52d77;padding:10px;text-align:center}
+.price.highlight{background:var(--yellow)}
+.price small{display:block;font-weight:900;font-size:.65rem}.price strong{font:900 1.65rem "Barlow Condensed",Impact,sans-serif}
+.alias{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;border:3px dashed var(--ink);border-radius:13px;padding:9px 12px;margin:14px 0}
+.alias small{display:block;font-size:.62rem;font-weight:900}.alias strong{font-size:.9rem}
+.copy{border:2px solid var(--ink);background:var(--pink);border-radius:9px;padding:8px 12px;font:800 .75rem Montserrat;cursor:pointer}
+.section-title{font:900 2.2rem/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:26px 0 12px}
+.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:white;border:3px solid var(--ink);border-radius:14px;padding:12px;margin-bottom:9px;box-shadow:0 4px 0 #a52d77;font-size:.72rem;font-weight:900}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;border:1px solid #555}
+.dot.available{background:var(--mint)}.dot.pending{background:var(--yellow)}.dot.sold{background:var(--gray)}
+.filter{margin-left:auto;background:white;border:1.5px solid var(--ink);border-radius:9px;padding:7px 10px;font:800 .7rem Montserrat;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.number{min-width:0;min-height:52px;border:2px solid var(--ink);border-radius:10px;background:var(--mint);box-shadow:0 3px 0 #a52d77;color:var(--ink);padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-family:Montserrat;transition:transform .12s,filter .12s}
+.number:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.04)}
+.number .num{font-weight:900;font-size:clamp(.65rem,1.5vw,.85rem);line-height:1.1}
+.number .owner{font-size:clamp(.42rem,1vw,.55rem);font-weight:800;line-height:1.1;margin-top:3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.number.pending{background:var(--yellow)}
+.number.sold{background:var(--gray);color:#343434;cursor:not-allowed;box-shadow:0 3px 0 #686868}
+.number:disabled{opacity:1}
+.bottom-bar{position:fixed;z-index:5;left:50%;bottom:12px;transform:translateX(-50%);width:min(880px,calc(100% - 24px));background:white;border:3px solid var(--ink);border-radius:17px;box-shadow:0 5px 0 #a52d77;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.summary{font-size:.72rem;font-weight:900;line-height:1.5}.summary strong{color:#b52b83}
+.whatsapp{background:#20c66a;color:#082e18;border:2px solid var(--ink);border-radius:10px;padding:11px 15px;font:900 .78rem Montserrat;text-decoration:none;white-space:nowrap}
+.whatsapp.disabled{opacity:.45;pointer-events:none;filter:grayscale(1)}
+footer{text-align:center;font-size:.68rem;font-weight:900;margin-top:20px}
+.modal-backdrop{position:fixed;inset:0;background:#000a;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex}.modal{width:min(460px,100%);background:white;border:4px solid var(--ink);border-radius:18px;padding:20px;box-shadow:0 6px 0 #a52d77}
+.modal h3{font:900 2rem "Barlow Condensed",Impact,sans-serif;margin:0 0 8px}.modal p{font-size:.82rem;line-height:1.45}
+.modal label{display:block;font-size:.75rem;font-weight:900;margin:12px 0 5px}.modal input{width:100%;padding:12px;border:2px solid var(--ink);border-radius:9px;font:700 .9rem Montserrat}
+.modal-actions{display:flex;gap:8px;margin-top:16px}.modal-actions button{flex:1;border:2px solid var(--ink);border-radius:9px;padding:12px;font:900 .78rem Montserrat;cursor:pointer}
+.primary{background:var(--mint)}.secondary{background:#eee}.modal-status{font-size:.78rem;font-weight:800;min-height:20px;margin-top:10px}
+.whatsapp{cursor:pointer;font-family:Montserrat}
+
+@media(max-width:650px){.page{width:calc(100% - 18px)}.hero{grid-template-columns:1fr;padding:17px}.prize{max-width:220px;margin:auto;width:100%}.info-grid{gap:5px}.info{padding:9px 4px;min-height:85px}.info span{font-size:.68rem}.info strong{font-size:.62rem}.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.number{min-height:48px}.filter{margin-left:0}.legend{gap:9px}.bottom-bar{align-items:flex-start}.summary{font-size:.65rem}.whatsapp{padding:10px 9px;font-size:.68rem}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="masthead">
+    <h1>Solidaridad</h1>
+    <div class="ribbon">🏥 SALUD Y SOLIDARIDAD · HOSPITAL GOBERNADOR DOMINGO MERCANTE 💗</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">♥ Rifa solidaria</div>
+      <h2>Rifa solidaria por <span>el Hospital Mercante</span></h2>
+      <p>Todo lo recaudado será a beneficio de las Jornadas Solidarias del Hospital Mercante.</p>
+    </div>
+    <div class="prize">
+      <div class="emoji">📺</div>
+      <strong>SMART TV<br>32"</strong>
+      <small>✨ NUEVO ✨</small>
+    </div>
+  </section>
+
+  <section class="info-grid">
+    <div class="info"><div class="emoji">🏥</div><strong>RETIRO DEL PREMIO</strong><span>En el Hospital Mercante</span><span>José C. Paz</span></div>
+    <div class="info"><div class="emoji">💘</div><strong>FECHA DEL SORTEO</strong><span>14/02/2027</span><span>San Valentín</span></div>
+    <div class="info"><div class="emoji">💗</div><strong>TU APORTE</strong><span>Ayuda a las Jornadas</span><span>Solidarias</span></div>
+  </section>
+
+  <section class="price-grid">
+    <div class="price"><small>1 NÚMERO</small><strong>$3.000</strong></div>
+    <div class="price highlight"><small>2 NÚMEROS</small><strong>$5.000</strong></div>
+  </section>
+
+  <section class="alias">
+    <div><small>ALIAS PARA TRANSFERIR</small><strong>mercantesolidario</strong></div>
+    <button class="copy" id="copyAlias" type="button">▣ Copiar alias</button>
+  </section>
+
+  <h2 class="section-title">Elegí tus números</h2>
+  <section class="legend">
+    <span><i class="dot available"></i>Disponibles: <b id="availableCount">1000</b></span>
+    <span><i class="dot pending"></i>Seleccionados: <b id="selectedCount">0</b></span>
+    <span><i class="dot sold"></i>Vendidos: <b id="soldCount">0</b></span>
+    <button class="filter" id="filterButton" type="button">Mostrar solo disponibles</button>
+  </section>
+
+  <section class="grid" id="numberGrid" aria-label="Números del 000 al 999"></section>
+  <footer>RIFA SOLIDARIA · HOSPITAL GOBERNADOR DOMINGO MERCANTE</footer>
+</main>
+
+<aside class="bottom-bar">
+  <div class="summary">
+    <div>Elegidos (<span id="summaryCount">0</span>): <strong id="summaryNumbers">ninguno</strong></div>
+    <div>Total: <strong id="totalPrice">$0</strong></div>
+  </div>
+  <button class="whatsapp disabled" id="reserveButton" type="button" disabled>● Reservar números</button>
+</aside>
+
+<div class="modal-backdrop" id="reservationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">Reservá tus números</h3>
+    <p id="modalNumbers"></p>
+    <p>La reserva no vence automáticamente. Luego de reservar, transferí al alias y enviá el comprobante por WhatsApp. La organización confirmará la compra cuando verifique el pago.</p>
+    <label for="buyerName">Nombre y apellido</label><input id="buyerName" maxlength="80" autocomplete="name" required>
+    <label for="buyerPhone">WhatsApp de contacto</label><input id="buyerPhone" maxlength="25" autocomplete="tel" placeholder="Código de área + número" required>
+    <div class="modal-actions"><button class="secondary" id="cancelReservation" type="button">Volver</button><button class="primary" id="confirmReservation" type="button">Confirmar reserva</button></div>
+    <div class="modal-status" id="reservationStatus" aria-live="polite"></div>
+  </div>
+</div>
+<iframe name="reservationResponse" id="reservationResponse" style="display:none"></iframe>
+<script>
+/*
+ * CONFIGURACIÓN
+ * 1) Después de desplegar Apps Script como aplicación web, pegá aquí la URL
+ *    terminada en /exec.
+ * 2) La página consulta estados y muestra el nombre solo cuando la venta fue confirmada.
+ */
+const APPS_SCRIPT_URL = "PEGAR_URL_NUEVA_AQUI";
+const WHATSAPP_NUMBER = "5491125634669";
+const PRICE_SINGLE = 3000;
+const PRICE_PAIR = 5000;
+const ALIAS = "mercantesolidario";
+
+const grid = document.getElementById("numberGrid");
+const selected = new Set();
+let onlyAvailable = false;
+let NUMBER_STATE = {};
+let currentReservation = null;
+let requestId = "";
+let whatsappTab = null;
+
+function jsonp(params, onSuccess, onError) {
+  const callback = "rifaCb_" + Math.random().toString(36).slice(2);
+  const script = document.createElement("script");
+  window[callback] = data => { cleanup(); onSuccess(data); };
+  function cleanup(){ delete window[callback]; script.remove(); }
+  script.onerror = () => { cleanup(); if(onError) onError(); };
+  script.src = APPS_SCRIPT_URL + "?" + new URLSearchParams({...params,callback,_:Date.now()}).toString();
+  document.head.appendChild(script);
+  setTimeout(()=>{ if(window[callback]) {cleanup(); if(onError)onError();}},12000);
+}
+function loadPublicData() {
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PEGAR_URL_NUEVA_AQUI")) {
+    console.warn("Falta configurar APPS_SCRIPT_URL con la URL /exec de la implementación actual.");
+    render();
+    return;
+  }
+  jsonp({action:"public"}, data => {
+    NUMBER_STATE = data && data.numbers ? data.numbers : {};
+    for (const n of [...selected]) if (NUMBER_STATE[n] && NUMBER_STATE[n].status !== "available") selected.delete(n);
+    render();
+  }, render);
+}
+function stateOf(n){ return NUMBER_STATE[n] || {status:"available"}; }
+function render() {
+  grid.innerHTML = "";
+  let available = 0, reserved = 0, sold = 0;
+  for (let i=0;i<1000;i++){
+    const n=String(i).padStart(3,"0"), state=stateOf(n), status=state.status;
+    if(status==="available") available++; else if(status==="reserved") reserved++; else if(status==="sold") sold++;
+    if(onlyAvailable && (status!=="available" || selected.has(n))) continue;
+    const button=document.createElement("button"); button.type="button";
+    button.className="number"+(status==="sold"?" sold":status==="reserved"?" pending":selected.has(n)?" pending":"");
+    button.disabled=status!=="available";
+    button.setAttribute("aria-label",`Número ${n}: ${status==="available"?(selected.has(n)?"seleccionado":"disponible"):status==="reserved"?"reservado":"vendido"}`);
+    const number=document.createElement("span"); number.className="num"; number.textContent=n;
+    const owner=document.createElement("span"); owner.className="owner";
+    owner.textContent=status==="sold"?(state.name||"Vendido"):status==="reserved"?"Reservado":selected.has(n)?"Seleccionado":"Elegir";
+    if(status==="sold" && state.name) owner.title=state.name;
+    button.append(number,owner);
+    if(status==="available") button.addEventListener("click",()=>{selected.has(n)?selected.delete(n):selected.add(n);render();});
+    grid.appendChild(button);
+  }
+  document.getElementById("availableCount").textContent=available-selected.size;
+  document.getElementById("selectedCount").textContent=selected.size;
+  document.getElementById("soldCount").textContent=sold;
+  document.getElementById("summaryCount").textContent=selected.size;
+  document.getElementById("summaryNumbers").textContent=selected.size?[...selected].sort((a,b)=>+a-+b).join(", "):"ninguno";
+  document.getElementById("totalPrice").textContent=money(priceForCount(selected.size));
+  const btn=document.getElementById("reserveButton");
+  // El formulario puede abrirse incluso al probar el archivo localmente.
+  // La URL del backend solo es necesaria al enviar la reserva.
+  btn.disabled=selected.size===0;
+  btn.classList.toggle("disabled",btn.disabled);
+}
+function openReservation(){
+  const numbers=[...selected].sort((a,b)=>+a-+b);
+  document.getElementById("modalNumbers").textContent=`Números: ${numbers.join(", ")} · Total: ${money(priceForCount(numbers.length))}`;
+  document.getElementById("reservationStatus").textContent="";
+  document.getElementById("reservationModal").classList.add("open");
+}
+function submitReservation(){
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PEGAR_URL_NUEVA_AQUI")) {
+    document.getElementById("reservationStatus").textContent="Falta configurar la URL /exec de la nueva aplicación de Apps Script en index.html.";
+    return;
+  }
+  const name=document.getElementById("buyerName").value.trim();
+  const phone=document.getElementById("buyerPhone").value.trim();
+  const numbers=[...selected].sort((a,b)=>+a-+b);
+  if(name.length<2 || phone.length<6){document.getElementById("reservationStatus").textContent="Completá tu nombre y un WhatsApp válido.";return;}
+  if(!numbers.length)return;
+  // Abrimos la pestaña durante el clic del usuario. Si esperamos la respuesta
+  // del servidor, el navegador puede bloquear la apertura de WhatsApp.
+  whatsappTab = window.open("about:blank", "_blank");
+  const btn=document.getElementById("confirmReservation");btn.disabled=true;
+  document.getElementById("reservationStatus").textContent="Enviando solicitud...";
+  requestId=crypto.randomUUID ? crypto.randomUUID() : String(Date.now())+Math.random().toString(36).slice(2);
+  const form=document.createElement("form");form.method="POST";form.action=APPS_SCRIPT_URL;form.target="reservationResponse";
+  const fields={action:"reserve",numbers:numbers.join(","),name,phone,requestId};
+  for(const [key,value] of Object.entries(fields)){const input=document.createElement("input");input.type="hidden";input.name=key;input.value=value;form.appendChild(input);}
+  document.body.appendChild(form);form.submit();form.remove();
+  let attempts=0;
+  const poll=setInterval(()=>{
+    attempts++;
+    jsonp({action:"reservationStatus",requestId}, result=>{
+      if(result && result.status==="reserved"){
+        clearInterval(poll); currentReservation=result;
+        selected.clear();document.getElementById("reservationModal").classList.remove("open");
+        render();loadPublicData();
+        const msg=`¡Hola! Acabo de reservar los números ${result.numbers.join(", ")} por un total de ${money(result.total)} para la Rifa Solidaria por el Hospital Mercante. Mi código de reserva es ${result.reservationId}. Voy a transferir al alias ${ALIAS} y enviar el comprobante.`;
+        const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+        if (whatsappTab && !whatsappTab.closed) {
+          whatsappTab.location.href = url;
+          whatsappTab.focus();
+          document.getElementById("reservationStatus").textContent="";
+          document.getElementById("reservationModal").classList.remove("open");
+          alert(`¡Reserva creada! Código: ${result.reservationId}\nSe abrió WhatsApp con el mensaje preparado. Revisalo y pulsá Enviar.`);
+        } else {
+          const status = document.getElementById("reservationStatus");
+          status.textContent = `Reserva ${result.reservationId} creada. El navegador bloqueó la apertura automática. `;
+          const link = document.createElement("a");
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = "Abrir WhatsApp con el mensaje";
+          link.style.fontWeight = "900";
+          status.appendChild(link);
+        }
+        btn.disabled=false;
+      } else if(result && result.status==="error"){
+        clearInterval(poll);if(whatsappTab&&!whatsappTab.closed)whatsappTab.close();document.getElementById("reservationStatus").textContent=result.message||"No se pudo crear la reserva.";btn.disabled=false;loadPublicData();
+      }
+    },()=>{});
+    if(attempts>=12){clearInterval(poll);if(whatsappTab&&!whatsappTab.closed)whatsappTab.close();document.getElementById("reservationStatus").textContent="No recibimos confirmación. Actualizá la página y revisá si los números siguen disponibles.";btn.disabled=false;}
+  },1500);
+}
+function priceForCount(count){return Math.floor(count/2)*PRICE_PAIR+(count%2)*PRICE_SINGLE;}
+function money(value){return "$"+value.toLocaleString("es-AR");}
+document.getElementById("filterButton").addEventListener("click",()=>{onlyAvailable=!onlyAvailable;document.getElementById("filterButton").textContent=onlyAvailable?"Mostrar todos":"Mostrar solo disponibles";render();});
+document.getElementById("copyAlias").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(ALIAS);document.getElementById("copyAlias").textContent="✓ Copiado";}catch{document.getElementById("copyAlias").textContent=ALIAS;}});
+document.getElementById("reserveButton").addEventListener("click",openReservation);
+document.getElementById("cancelReservation").addEventListener("click",()=>document.getElementById("reservationModal").classList.remove("open"));
+document.getElementById("confirmReservation").addEventListener("click",submitReservation);
+const adminShortcut=document.createElement("a");adminShortcut.href=APPS_SCRIPT_URL.includes("PEGAR_URL_NUEVA_AQUI")?"#":APPS_SCRIPT_URL+"?action=admin";adminShortcut.textContent=" ⚙️";adminShortcut.title="Administración";adminShortcut.style.cssText="text-decoration:none;opacity:.65;margin-left:6px";document.querySelector("footer").appendChild(adminShortcut);
+loadPublicData();setInterval(loadPublicData,20000);
+</script>
+</body>
+</html>
